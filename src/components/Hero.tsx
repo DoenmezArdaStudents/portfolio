@@ -70,7 +70,7 @@ function ProfileCard() {
     <div className="glass relative rounded-3xl p-3 shadow-[0_0_80px_-20px_rgb(109_155_255/0.35)]">
       <div className="mb-3 flex items-center gap-4 rounded-2xl border border-line bg-raised/60 p-4">
         {profile.photo ? (
-          <img src={profile.photo} alt={`Porträt von ${profile.name}`} className="size-16 rounded-xl object-cover" />
+          <img src={profile.photo} alt={`Porträt von ${profile.name}`} width={72} height={72} className="size-[72px] shrink-0 rounded-2xl object-cover ring-1 ring-white/10" />
         ) : (
           <div
             className="relative grid size-16 shrink-0 place-items-center overflow-hidden rounded-xl border border-dashed border-violet/40 bg-gradient-to-br from-accent/20 to-violet/20"

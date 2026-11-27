@@ -1,4 +1,4 @@
-import { about } from '../content/profile'
+import { about, profile } from '../content/profile'
 import { Reveal, Section, SectionHeader, T } from './ui'
 
 export function About() {
@@ -7,6 +7,21 @@ export function About() {
       <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
         <div>
           <SectionHeader id="about-title" label="Über mich" title={about.title} />
+          {profile.photo && (
+            <Reveal delay={0.05}>
+              <figure className="relative mb-6 w-full max-w-[280px]">
+                <div className="pointer-events-none absolute -inset-6 -z-10 rounded-full bg-gradient-to-br from-accent/25 to-violet/20 blur-3xl" />
+                <img
+                  src={profile.photo}
+                  alt={`Porträt von ${profile.name}`}
+                  loading="lazy"
+                  width={480}
+                  height={480}
+                  className="aspect-square w-full rounded-3xl object-cover ring-1 ring-white/10"
+                />
+              </figure>
+            </Reveal>
+          )}
           <Reveal delay={0.1}>
             <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line">
               {about.facts.map((f) => (

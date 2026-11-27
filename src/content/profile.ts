@@ -8,7 +8,6 @@
  * ─────────────────────────────────────────────────────────────
  */
 
-import portraitImg from '../assets/portrait.webp'
 import excuseListImg from '../assets/projects/simple-excuse-list.webp'
 import laTequilaImg from '../assets/projects/la-tequila.webp'
 
@@ -18,8 +17,8 @@ export const profile = {
   name: 'Arda Dönmez',
   /** Kürzel für das Profilbild-Platzhalter-Avatar */
   initials: 'AD',
-  /** Profilfoto (src/assets/portrait.webp). Leer ('') = Platzhalter mit Initialen. */
-  photo: portraitImg,
+  /** Profilfoto (optional). Leer ('') = Monogramm mit Initialen. */
+  photo: '',
   school: 'HTL Leonding',
   schoolFull: 'Höhere Technische Bundeslehranstalt Leonding',
   department: 'Informatik',

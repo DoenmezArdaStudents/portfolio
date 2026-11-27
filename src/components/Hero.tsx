@@ -73,11 +73,10 @@ function ProfileCard() {
           <img src={profile.photo} alt={`Porträt von ${profile.name}`} width={72} height={72} className="size-[72px] shrink-0 rounded-2xl object-cover ring-1 ring-white/10" />
         ) : (
           <div
-            className="relative grid size-16 shrink-0 place-items-center overflow-hidden rounded-xl border border-dashed border-violet/40 bg-gradient-to-br from-accent/20 to-violet/20"
-            title="Platzhalter für Profilbild – in src/content/profile.ts ergänzen"
+            aria-hidden="true"
+            className="grid size-[72px] shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-accent/30 to-violet/25 ring-1 ring-white/10"
           >
-            <span className="text-lg font-semibold tracking-tight text-fg/90">{profile.initials}</span>
-            <span className="absolute bottom-0 inset-x-0 bg-black/40 py-0.5 text-center text-[9px] text-fg/70">Foto</span>
+            <span className="text-xl font-semibold tracking-tight text-fg">{profile.initials}</span>
           </div>
         )}
         <div className="min-w-0">

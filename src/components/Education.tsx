@@ -10,7 +10,7 @@ export function Education() {
 
         <ol className="relative border-l border-line pl-8 sm:pl-10">
           {education.map((e, i) => (
-            <li key={e.school + i} className="relative pb-4">
+            <li key={e.school + i} className="relative pb-14 last:pb-4">
               <span
                 aria-hidden="true"
                 className="absolute top-1.5 -left-[calc(2rem+5px)] size-[9px] rounded-full bg-accent shadow-[0_0_0_4px_var(--color-bg),0_0_16px_rgb(109_155_255/0.8)] sm:-left-[calc(2.5rem+5px)]"
@@ -26,6 +26,7 @@ export function Education() {
                   <MapPin size={14} aria-hidden="true" /> {e.location}
                 </p>
 
+                {e.focus.length > 0 && (
                 <div className="glass mt-6 rounded-2xl p-5">
                   <p className="mb-3 text-xs text-subtle">Schwerpunkte</p>
                   <ul className="flex flex-wrap gap-2">
@@ -36,6 +37,7 @@ export function Education() {
                     ))}
                   </ul>
                 </div>
+                )}
 
                 {e.note && (
                   <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-ok/25 bg-ok/[0.08] px-3 py-1 text-sm text-ok">

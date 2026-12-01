@@ -53,17 +53,17 @@ export function Header() {
           <span className="grid size-8 place-items-center rounded-lg border border-line bg-raised font-mono text-xs text-accent">
             {'</>'}
           </span>
-          <T className="text-[15px]">{profile.name}</T>
+          <T className="text-[15px] whitespace-nowrap">{profile.name}</T>
         </a>
 
-        <nav aria-label="Hauptnavigation" className="hidden md:block">
+        <nav aria-label="Hauptnavigation" className="hidden lg:block">
           <ul className="flex items-center gap-1">
             {nav.map((item) => (
               <li key={item.id}>
                 <a
                   href={`#${item.id}`}
                   aria-current={active === item.id ? 'true' : undefined}
-                  className={`relative rounded-full px-3.5 py-2 text-sm transition-colors ${
+                  className={`relative rounded-full whitespace-nowrap px-3.5 py-2 text-sm transition-colors ${
                     active === item.id ? 'text-fg' : 'text-muted hover:text-fg'
                   }`}
                 >
@@ -83,14 +83,14 @@ export function Header() {
 
         <a
           href="#contact"
-          className="hidden rounded-full border border-line bg-white/[0.04] px-4 py-2 text-sm font-medium transition-colors hover:border-accent/40 hover:bg-accent/10 md:inline-flex"
+          className="hidden rounded-full border border-line bg-white/[0.04] px-4 py-2 text-sm font-medium transition-colors hover:border-accent/40 hover:bg-accent/10 xl:inline-flex"
         >
           Kontakt aufnehmen
         </a>
 
         <button
           type="button"
-          className="-mr-2 grid size-11 place-items-center rounded-full text-fg md:hidden"
+          className="-mr-2 grid size-11 place-items-center rounded-full text-fg lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
           aria-label={open ? 'Menü schließen' : 'Menü öffnen'}
@@ -109,7 +109,7 @@ export function Header() {
             animate={{ opacity: 1, height: '100dvh' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden md:hidden"
+            className="overflow-hidden lg:hidden"
           >
             <ul className="flex flex-col gap-1 px-5 pt-4 pb-10">
               {nav.map((item, i) => (

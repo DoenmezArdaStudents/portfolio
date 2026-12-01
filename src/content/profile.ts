@@ -184,6 +184,32 @@ export const education = [
     focus: ['Softwareentwicklung', 'Webentwicklung', 'Moderne Technologien'],
     note: '',
   },
+  {
+    school: 'Mittelschule Pasching',
+    program: 'Mittelschule',
+    location: 'Pasching, Oberösterreich',
+    period: '2017 – 2021',
+    focus: [] as string[],
+    note: '',
+  },
+]
+
+/** Berufserfahrung: neueste Stelle zuerst. */
+export const experience = [
+  {
+    company: 'Interspar',
+    role: 'Kassierer',
+    location: 'PlusCity, Pasching',
+    period: 'April 2025 – heute',
+    learned: ['Freundlicher Kundenkontakt', 'Genauigkeit im Umgang mit Geld', 'Ruhe auch bei Stoßzeiten', 'Verantwortung für die eigene Kassa'],
+  },
+  {
+    company: 'BILLA PLUS',
+    role: 'Regalbetreuer',
+    location: 'Lentia City, Linz',
+    period: 'November 2024 – April 2025',
+    learned: ['Sorgfalt & Ordnung bei der Warenpräsentation', 'Kontrolle von Haltbarkeitsdaten', 'Effizientes Arbeiten unter Zeitdruck', 'Zuverlässigkeit & Teamarbeit'],
+  },
 ]
 
 export const nav = [
@@ -192,5 +218,6 @@ export const nav = [
   { id: 'projects', label: 'Projekte' },
   { id: 'collaboration', label: 'Zusammenarbeit' },
   { id: 'education', label: 'Ausbildung' },
+  { id: 'experience', label: 'Erfahrung' },
   { id: 'contact', label: 'Kontakt' },
 ]

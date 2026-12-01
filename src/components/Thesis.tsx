@@ -6,13 +6,13 @@ const pointIcons: LucideIcon[] = [Lightbulb, Code2, Sparkles, Handshake, ListChe
 
 export function Thesis() {
   return (
-    <Section id="thesis" className="overflow-hidden border-t border-line">
+    <Section id="collaboration" className="overflow-hidden border-t border-line">
       {/* Glow im Hintergrund – markiert diesen Abschnitt als Herzstück */}
       <div className="pointer-events-none absolute top-0 left-1/2 -z-10 h-[600px] w-[1000px] -translate-x-1/2 rounded-full bg-gradient-to-b from-accent/[0.10] via-violet/[0.06] to-transparent blur-[100px]" />
 
       <Reveal className="mx-auto mb-16 max-w-3xl text-center md:mb-20">
-        <p className="mb-4 text-sm font-medium text-accent">Diplomarbeit</p>
-        <h2 id="thesis-title" className="text-4xl font-semibold tracking-[-0.035em] text-balance sm:text-6xl">
+        <p className="mb-4 text-sm font-medium text-accent">Zusammenarbeit</p>
+        <h2 id="collaboration-title" className="text-4xl font-semibold tracking-[-0.035em] text-balance sm:text-6xl">
           <span className="text-gradient">{thesis.title}</span>
         </h2>
         <div className="mx-auto mt-7 max-w-2xl space-y-4 text-lg leading-relaxed text-pretty text-muted">
@@ -20,12 +20,9 @@ export function Thesis() {
             <p key={i}>{t}</p>
           ))}
         </div>
-        <p className="glass mx-auto mt-7 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm text-fg/90">
-          <span className="size-1.5 rounded-full bg-accent" aria-hidden="true" /> Umsetzung im Team mit Mitschülern der HTL Leonding
-        </p>
       </Reveal>
 
-      {/* Was Unternehmen erwarten können */}
+      {/* Was man bei einer Zusammenarbeit erwarten kann */}
       <ul className="grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
         {thesis.points.map((p, i) => {
           const Icon = pointIcons[i % pointIcons.length]

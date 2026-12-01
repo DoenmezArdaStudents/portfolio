@@ -82,7 +82,7 @@ import { createProject } from '../src/api/projects'
 
 describe('createProject', () => {
   it('legt ein Projekt an', async () => {
-    const p = await createProject({ title: 'Diplomarbeit' })
+    const p = await createProject({ title: 'Portfolio' })
     expect(p.id).toBeDefined()
   })
 
@@ -111,7 +111,7 @@ const TERMINAL = [
   '[feature/dashboard 3f2a1c9] feat: dashboard mit filter',
   ' 3 files changed, 87 insertions(+)',
   '$ git push origin feature/dashboard',
-  'To github.com:team/diplomarbeit.git',
+  'To github.com:team/portfolio.git',
   ' * [new branch]  feature/dashboard -> feature/dashboard',
   '$ docker compose up -d',
   ' ✔ Container db   Started',

@@ -90,7 +90,7 @@ function ContactForm() {
       setNote('Hinweis: Die E-Mail-Adresse ist noch ein Platzhalter. Bitte in src/content/profile.ts eintragen.')
       return
     }
-    const subject = `Diplomarbeit – Anfrage von ${company || name}`
+    const subject = `Anfrage über die Website von ${company || name}`
     const body = `${message}\n\n—\n${name}${company ? `\n${company}` : ''}\n${from}`
     window.location.href = `mailto:${contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
     setNote('Ihr E-Mail-Programm sollte sich jetzt mit der vorbereiteten Nachricht öffnen.')
@@ -110,7 +110,7 @@ function ContactForm() {
           <input name="name" required autoComplete="name" className={field} placeholder="Max Mustermann" />
         </label>
         <label className="block">
-          <span className="mb-1.5 block text-sm text-muted">Unternehmen</span>
+          <span className="mb-1.5 block text-sm text-muted">Unternehmen (optional)</span>
           <input name="company" autoComplete="organization" className={field} placeholder="Firma GmbH" />
         </label>
       </div>
@@ -120,7 +120,7 @@ function ContactForm() {
       </label>
       <label className="mt-4 block">
         <span className="mb-1.5 block text-sm text-muted">Ihre Nachricht oder Projektidee</span>
-        <textarea name="message" required rows={5} className={`${field} resize-y`} placeholder="Wir hätten eine Idee für eine Diplomarbeit …" />
+        <textarea name="message" required rows={5} className={`${field} resize-y`} placeholder="Ich hätte eine Idee für ein Projekt …" />
       </label>
       <button
         type="submit"
@@ -151,7 +151,7 @@ export function Contact() {
               Lassen Sie uns gemeinsam etwas entwickeln.
             </h2>
             <p className="mt-6 max-w-lg text-lg leading-relaxed text-pretty text-muted">
-              Sie suchen einen motivierten Diplomanden für ein innovatives IT-Projekt oder haben eine interessante Idee? Ich freue mich darauf, Sie kennenzulernen.
+              Sie haben eine Frage, eine interessante Idee oder suchen Unterstützung bei einem IT-Projekt? Ich freue mich auf Ihre Nachricht.
             </p>
           </Reveal>
 

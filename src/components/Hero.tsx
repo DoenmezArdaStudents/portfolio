@@ -10,14 +10,14 @@ const ease = [0.22, 1, 0.36, 1] as const
 /* Code-Zeilen der Hero-Visualisierung: [Text, Farbklasse][] pro Zeile */
 type Tok = [string, string]
 const code: Tok[][] = [
-  [['const ', 'text-violet'], ['diplomarbeit', 'text-fg'], [' = {', 'text-subtle']],
+  [['const ', 'text-violet'], ['arda', 'text-fg'], [' = {', 'text-subtle']],
   [['  schule', 'text-accent'], [': ', 'text-subtle'], ["'HTL Leonding'", 'text-[#a5e3b5]'], [',', 'text-subtle']],
   [['  fachrichtung', 'text-accent'], [': ', 'text-subtle'], ["'Informatik'", 'text-[#a5e3b5]'], [',', 'text-subtle']],
-  [['  partner', 'text-accent'], [': ', 'text-subtle'], ['null', 'text-[#f5b38a]'], [',', 'text-subtle'], ['  // noch offen', 'text-subtle/70']],
+  [['  neugierig', 'text-accent'], [': ', 'text-subtle'], ['true', 'text-[#f5b38a]'], [',', 'text-subtle']],
   [['  ziel', 'text-accent'], [': ', 'text-subtle'], ["'echter Mehrwert'", 'text-[#a5e3b5]'], [',', 'text-subtle']],
   [['}', 'text-subtle']],
   [],
-  [['await ', 'text-violet'], ['finde', 'text-[#e6c07b]'], ['(', 'text-subtle'], ['ihrUnternehmen', 'text-fg'], [')', 'text-subtle']],
+  [['await ', 'text-violet'], ['entwickle', 'text-[#e6c07b]'], ['(', 'text-subtle'], ['naechsteIdee', 'text-fg'], [')', 'text-subtle']],
 ]
 
 function CodeWindow() {
@@ -36,9 +36,9 @@ function CodeWindow() {
         <span className="size-2.5 rounded-full bg-white/10" />
         <span className="size-2.5 rounded-full bg-white/10" />
         <span className="size-2.5 rounded-full bg-white/10" />
-        <span className="ml-3 font-mono text-xs text-subtle">diplomarbeit.ts</span>
+        <span className="ml-3 font-mono text-xs text-subtle">arda.ts</span>
       </div>
-      <pre className="overflow-x-auto p-5 font-mono text-[12.5px] leading-[1.75] sm:text-[13px]" aria-label="Code-Beispiel: Suche nach einem Diplomarbeitspartner">
+      <pre className="overflow-x-auto p-5 font-mono text-[12.5px] leading-[1.75] sm:text-[13px]" aria-label="Code-Beispiel: Kurzprofil von Arda Dönmez">
         <code>
           {code.map((line, i) => (
             <div

@@ -24,7 +24,7 @@ export const profile = {
   department: 'Informatik',
   /** Wohnort (wird im Hero unter dem Namen angezeigt) */
   location: 'Linz, Oberösterreich',
-  status: 'Auf der Suche nach einem Diplomarbeitspartner',
+  status: 'Offen für neue Projekte',
 }
 
 export const contact = {
@@ -36,8 +36,8 @@ export const contact = {
 
 export const hero = {
   headlineA: 'Ich entwickle digitale Lösungen.',
-  headlineB: 'Und suche Unternehmen, mit denen ich mehr daraus machen kann.',
-  sub: 'Ich bin Informatikschüler an der HTL Leonding mit Begeisterung für Softwareentwicklung, innovative Technologien und die Umsetzung praxisnaher Projekte. Für meine Diplomarbeit suche ich ein Unternehmen, das gemeinsam mit mir eine innovative Idee verwirklichen möchte.',
+  headlineB: 'Von der Idee bis zur fertigen Anwendung.',
+  sub: 'Ich bin Informatikschüler an der HTL Leonding mit Begeisterung für Softwareentwicklung, innovative Technologien und die Umsetzung praxisnaher Projekte. Hier finden Sie, woran ich arbeite, was ich kann und wie Sie mich erreichen.',
 }
 
 export const about = {
@@ -45,15 +45,15 @@ export const about = {
   paragraphs: [
     'Ich besuche die HTL Leonding in der Fachrichtung Informatik. Was mich daran am meisten reizt, ist der Moment, in dem aus einer Idee etwas wird, das tatsächlich funktioniert und von anderen genutzt werden kann.',
     'In der Schule lerne ich die Grundlagen: saubere Programmierung, Datenbanken, Softwarearchitektur und das Arbeiten im Team. Neben dem Unterricht probiere ich gerne neue Technologien aus und setze eigene kleine Ideen um, einfach weil ich verstehen will, wie Dinge funktionieren.',
-    'Für meine Diplomarbeit möchte ich dieses Wissen an einer echten Aufgabenstellung anwenden. Mit echten Anforderungen, echtem Feedback und dem Anspruch, am Ende etwas abzuliefern, das einen Nutzen hat.',
+    'Am meisten lerne ich an echten Aufgabenstellungen: mit echten Anforderungen, echtem Feedback und dem Anspruch, am Ende etwas abzuliefern, das einen Nutzen hat.',
   ],
   facts: [
     { label: 'Schule', value: 'HTL Leonding' },
     { label: 'Fachrichtung', value: 'Informatik' },
     { label: 'Jahrgang', value: '4. Jahrgang' },
-    { label: 'Diplomarbeit', value: 'im Team' },
+    { label: 'Schwerpunkt', value: 'Softwareentwicklung' },
     { label: 'Wohnort', value: 'Linz' },
-    { label: 'Status', value: 'Offen für Diplomarbeit' },
+    { label: 'Status', value: 'Offen für Projekte' },
   ],
 }
 
@@ -147,8 +147,8 @@ export const projects: Project[] = [
 export const thesis = {
   title: 'Aus einer Idee wird eine Lösung. Gemeinsam.',
   text: [
-    'Für meine Diplomarbeit suche ich ein innovatives Unternehmen, das Interesse daran hat, gemeinsam mit mir ein praxisnahes und technisch anspruchsvolles Projekt umzusetzen.',
-    'Mein Ziel ist es, nicht nur eine schulische Arbeit zu erstellen, sondern eine durchdachte Lösung zu entwickeln, die einen echten Mehrwert bietet und sich an den Anforderungen der Praxis orientiert.',
+    'Ich bin offen für spannende Projekte, Kooperationen und neue Herausforderungen, bei denen ich mein Wissen praxisnah einsetzen und weiterentwickeln kann.',
+    'Mein Ziel ist es, durchdachte Lösungen zu entwickeln, die einen echten Mehrwert bieten und sich an den Anforderungen der Praxis orientieren.',
   ],
   points: [
     { title: 'Individuelle Projektideen', text: 'Ihre Aufgabenstellung oder eine gemeinsam entwickelte Idee, abgestimmt auf Ihren Bedarf.' },
@@ -182,7 +182,7 @@ export const education = [
     location: 'Leonding, Oberösterreich',
     period: 'Seit 2021',
     focus: ['Softwareentwicklung', 'Webentwicklung', 'Moderne Technologien'],
-    note: 'Diplomarbeit: Partnerunternehmen gesucht',
+    note: '',
   },
 ]
 
@@ -190,7 +190,7 @@ export const nav = [
   { id: 'about', label: 'Über mich' },
   { id: 'skills', label: 'Skills' },
   { id: 'projects', label: 'Projekte' },
-  { id: 'thesis', label: 'Diplomarbeit' },
+  { id: 'collaboration', label: 'Zusammenarbeit' },
   { id: 'education', label: 'Ausbildung' },
   { id: 'contact', label: 'Kontakt' },
 ]

@@ -1,6 +1,6 @@
 # Portfolio – HTL Leonding · Informatik
 
-Persönliche Portfolio-Website zur Suche nach einem Diplomarbeitspartner.
+Persönliche Portfolio- und Info-Website von Arda Dönmez.
 Stack: **React 19 · TypeScript · Tailwind CSS v4 · Motion (Framer Motion) · Lucide Icons · Vite**
 
 ## Starten
@@ -41,7 +41,7 @@ src/
     Header.tsx           Sticky-Navigation, aktiver Abschnitt, Mobile-Menü
     Hero.tsx             Headline, Status, Profilkarte mit animiertem Code
     NetworkCanvas.tsx    dezentes animiertes Netzwerk (pausiert außerhalb des Viewports)
-    About.tsx · Skills.tsx · Projects.tsx · Thesis.tsx
+    About.tsx · Skills.tsx · Projects.tsx · Thesis.tsx (Abschnitt „Zusammenarbeit“)
     WhyMe.tsx · Education.tsx · Contact.tsx · Footer.tsx
     ui.tsx               Reveal-Animation, Section, Button, Platzhalter-Text, Marken-Icons
   index.css              Design-Tokens (Farben, Fonts) + Utility-Klassen

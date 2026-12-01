@@ -41,7 +41,7 @@ import { createProject } from '../src/api/projects'
 
 describe('createProject', () => {
   it('legt ein Projekt an', async () => {
-    const p = await createProject({ title: 'Diplomarbeit' })
+    const p = await createProject({ title: 'Portfolio' })
     expect(p.id).toBeDefined()
   })
 

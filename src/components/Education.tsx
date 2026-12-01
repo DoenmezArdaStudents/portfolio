@@ -1,21 +1,22 @@
 import { Calendar, MapPin } from 'lucide-react'
 import { education } from '../content/profile'
-import { Reveal, Section, SectionHeader, T } from './ui'
+import { Section, SectionHeader, T } from './ui'
+import { Timeline } from './Timeline'
 
 export function Education() {
   return (
     <Section id="education" className="border-t border-line">
       <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
-        <SectionHeader id="education-title" label="Ausbildung" title="Mein Weg bisher." />
+        {/* Überschrift bleibt beim Scrollen durch die Zeitleiste stehen */}
+        <div className="lg:sticky lg:top-32 lg:self-start">
+          <SectionHeader id="education-title" label="Ausbildung" title="Mein Weg bisher." />
+        </div>
 
-        <ol className="relative border-l border-line pl-8 sm:pl-10">
-          {education.map((e, i) => (
-            <li key={e.school + i} className="relative pb-14 last:pb-4">
-              <span
-                aria-hidden="true"
-                className="absolute top-1.5 -left-[calc(2rem+5px)] size-[9px] rounded-full bg-accent shadow-[0_0_0_4px_var(--color-bg),0_0_16px_rgb(109_155_255/0.8)] sm:-left-[calc(2.5rem+5px)]"
-              />
-              <Reveal>
+        <Timeline
+          items={education.map((e, i) => ({
+            key: e.school + i,
+            content: (
+              <>
                 <p className="mb-2 flex items-center gap-2 text-sm text-muted">
                   <Calendar size={14} aria-hidden="true" />
                   <T>{e.period}</T>
@@ -27,16 +28,16 @@ export function Education() {
                 </p>
 
                 {e.focus.length > 0 && (
-                <div className="glass mt-6 rounded-2xl p-5">
-                  <p className="mb-3 text-xs text-subtle">Schwerpunkte</p>
-                  <ul className="flex flex-wrap gap-2">
-                    {e.focus.map((f) => (
-                      <li key={f} className="rounded-lg border border-line bg-white/[0.03] px-3 py-1.5 text-sm">
-                        <T>{f}</T>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                  <div className="glass mt-6 rounded-2xl p-5">
+                    <p className="mb-3 text-xs text-subtle">Schwerpunkte</p>
+                    <ul className="flex flex-wrap gap-2">
+                      {e.focus.map((f) => (
+                        <li key={f} className="rounded-lg border border-line bg-white/[0.03] px-3 py-1.5 text-sm">
+                          <T>{f}</T>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 )}
 
                 {e.note && (
@@ -44,10 +45,10 @@ export function Education() {
                     <span className="size-1.5 rounded-full bg-ok" /> {e.note}
                   </p>
                 )}
-              </Reveal>
-            </li>
-          ))}
-        </ol>
+              </>
+            ),
+          }))}
+        />
       </div>
     </Section>
   )

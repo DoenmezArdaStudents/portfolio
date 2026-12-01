@@ -1,15 +1,16 @@
 import { Briefcase, Calendar, MapPin } from 'lucide-react'
 import { experience } from '../content/profile'
 import { T } from './ui'
-import { TimelineList } from './Timeline'
+import { Pills, TimelineList } from './Timeline'
 
 const year = (period: string) => period.match(/\d{4}/)?.[0] ?? ''
 const isCurrent = (period: string) => /seit|heute/i.test(period)
 
 /** Spalte „Berufserfahrung“ im Abschnitt Werdegang */
-export function ExperienceList() {
+export function ExperienceList({ delayOffset = 0 }: { delayOffset?: number }) {
   return (
     <TimelineList
+      delayOffset={delayOffset}
       items={experience.map((e, i) => ({
         key: e.company + i,
         year: year(e.period),
@@ -30,13 +31,7 @@ export function ExperienceList() {
             {e.learned.length > 0 && (
               <>
                 <p className="mt-5 mb-2 text-xs text-subtle">Was ich gelernt habe</p>
-                <ul className="flex flex-wrap gap-1.5">
-                  {e.learned.map((l) => (
-                    <li key={l} className="rounded-lg border border-line bg-white/[0.04] px-2.5 py-1 text-[13px]">
-                      <T>{l}</T>
-                    </li>
-                  ))}
-                </ul>
+                <Pills items={e.learned} label="Was ich gelernt habe" />
               </>
             )}
           </>

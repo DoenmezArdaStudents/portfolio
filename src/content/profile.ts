@@ -175,22 +175,36 @@ export const whyMe = [
   { title: 'Engagement', text: 'Ich bringe eigene Ideen ein, frage nach, wenn etwas unklar ist, und treibe ein Projekt aktiv voran.' },
 ]
 
-export const education = [
+export type EducationEntry = {
+  school: string
+  program: string
+  location: string
+  period: string
+  /** Kurzer Beschreibungstext (optional) */
+  description?: string
+  /** Fortschritt, z. B. aktueller Jahrgang von insgesamt 5 (optional) */
+  progress?: { current: number; total: number; label: string }
+  focus: string[]
+  note?: string
+}
+
+export const education: EducationEntry[] = [
   {
     school: 'HTL Leonding',
     program: 'Ausbildung: Informatik',
     location: 'Leonding, Oberösterreich',
     period: 'Seit 2021',
+    description: 'Schwerpunkt auf Software Engineering, Web-Technologien und Datenbanken.',
+    // Gleicher Wert wie „Jahrgang“ in about.facts – bei Jahrgangswechsel beides anpassen
+    progress: { current: 4, total: 5, label: '4. Jahrgang' },
     focus: ['Softwareentwicklung', 'Webentwicklung', 'Moderne Technologien'],
-    note: '',
   },
   {
     school: 'Mittelschule Pasching',
     program: 'Mittelschule',
     location: 'Pasching, Oberösterreich',
     period: '2017 – 2021',
-    focus: [] as string[],
-    note: '',
+    focus: [],
   },
 ]
 
@@ -201,14 +215,14 @@ export const experience = [
     role: 'Kassierer',
     location: 'PlusCity, Pasching',
     period: 'April 2025 – heute',
-    learned: ['Freundlicher Kundenkontakt', 'Genauigkeit im Umgang mit Geld', 'Ruhe auch bei Stoßzeiten', 'Verantwortung für die eigene Kassa'],
+    learned: ['Freundlicher Kundenkontakt', 'Genauer Umgang mit Geld', 'Ruhe bei Stoßzeiten', 'Kassaverantwortung'],
   },
   {
     company: 'BILLA PLUS',
     role: 'Regalbetreuer',
     location: 'Lentia City, Linz',
     period: 'November 2024 – April 2025',
-    learned: ['Sorgfalt & Ordnung bei der Warenpräsentation', 'Kontrolle von Haltbarkeitsdaten', 'Effizientes Arbeiten unter Zeitdruck', 'Zuverlässigkeit & Teamarbeit'],
+    learned: ['Ordnung & Warenpräsentation', 'Haltbarkeitskontrolle', 'Arbeiten unter Zeitdruck', 'Zuverlässigkeit & Teamarbeit'],
   },
 ]
 

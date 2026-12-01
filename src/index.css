@@ -104,3 +104,77 @@
     -webkit-text-stroke: 1px rgb(255 255 255 / 0.28);
   }
 }
+
+@layer components {
+  /* ── Werdegang-Karten ─────────────────────────────────────── */
+  .career-card {
+    --mx: 50%;
+    --my: 50%;
+    position: relative;
+    isolation: isolate;
+    border-radius: 1.5rem;
+    background: linear-gradient(160deg, rgb(255 255 255 / 0.045), rgb(255 255 255 / 0.012) 60%);
+    box-shadow: 0 24px 60px -30px rgb(0 0 0 / 0.7);
+    transition:
+      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.35s ease;
+  }
+  /* Rahmen als Verlauf: oben links heller als unten rechts */
+  .career-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(135deg, rgb(255 255 255 / 0.18), rgb(255 255 255 / 0.06) 45%, rgb(255 255 255 / 0.02));
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    transition: background 0.35s ease;
+  }
+  /* Lichtschein, der der Maus folgt */
+  .career-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: radial-gradient(420px circle at var(--mx) var(--my), rgb(109 155 255 / 0.12), transparent 45%);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+  }
+  .career-card:hover {
+    transform: translateY(-3px);
+    box-shadow:
+      0 30px 70px -30px rgb(0 0 0 / 0.8),
+      0 0 0 1px rgb(109 155 255 / 0.08),
+      0 0 40px -12px rgb(109 155 255 / 0.35);
+  }
+  .career-card:hover::before {
+    background: linear-gradient(135deg, rgb(109 155 255 / 0.6), rgb(109 155 255 / 0.18) 45%, rgb(155 140 255 / 0.12));
+  }
+  .career-card:hover::after {
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .career-card,
+    .career-card:hover {
+      transform: none;
+    }
+  }
+  /* Hintergrund-Jahreszahl: dezenter, faded nach oben aus */
+  .career-year {
+    color: transparent;
+    -webkit-text-stroke: 1px rgb(255 255 255 / 0.085);
+    -webkit-mask-image: linear-gradient(to top, #000 35%, transparent 95%);
+    mask-image: linear-gradient(to top, #000 35%, transparent 95%);
+  }
+  .glow-ok {
+    box-shadow: 0 0 10px 0 rgb(74 222 128 / 0.35);
+  }
+}

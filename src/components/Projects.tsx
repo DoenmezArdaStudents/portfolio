@@ -2,6 +2,7 @@ import { ArrowUpRight, ImageIcon } from 'lucide-react'
 import { isPlaceholder, projects, type Project } from '../content/profile'
 import { LiveEditor } from './LiveEditor'
 import { GithubIcon, Reveal, Section, SectionHeader, T, linkOrNone } from './ui'
+import { TiltCard } from './fx'
 
 function ProjectVisual({ project, index }: { project: Project; index: number }) {
   if (project.image) {
@@ -136,7 +137,9 @@ export function Projects() {
       <div className={`grid gap-6 md:grid-cols-2 ${projects.length >= 3 ? 'lg:grid-cols-3' : ''}`}>
         {projects.map((p, i) => (
           <Reveal key={p.name + i} delay={i * 0.08} className="h-full">
-            <ProjectCard project={p} index={i} />
+            <TiltCard className="h-full rounded-3xl" max={6}>
+              <ProjectCard project={p} index={i} />
+            </TiltCard>
           </Reveal>
         ))}
       </div>

@@ -1,9 +1,10 @@
-import { motion, useReducedMotion } from 'motion/react'
+import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
 import { ArrowRight, ArrowDown, MapPin } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { hero, profile } from '../content/profile'
 import { NetworkCanvas } from './NetworkCanvas'
 import { Button, T } from './ui'
+import { LocalClock, ScrambleText, TiltCard, WordReveal } from './fx'
 
 const ease = [0.22, 1, 0.36, 1] as const
 
@@ -87,7 +88,7 @@ function ProfileCard() {
             {profile.school} · {profile.department}
           </p>
           <p className="mt-1 flex items-center gap-1 text-xs text-subtle">
-            <MapPin size={12} aria-hidden="true" /> {profile.location}
+            <MapPin size={12} aria-hidden="true" /> {profile.location} · <LocalClock />
           </p>
         </div>
       </div>
@@ -97,6 +98,13 @@ function ProfileCard() {
 }
 
 export function Hero() {
+  // Parallax beim Wegscrollen: direkt an die Scrollposition gekoppelt (oben = unverändert)
+  const { scrollY } = useScroll()
+  const textY = useTransform(scrollY, [0, 800], [0, 220])
+  const cardY = useTransform(scrollY, [0, 800], [0, -90])
+  const fade = useTransform(scrollY, [80, 650], [1, 0])
+  const blur = useTransform(scrollY, [80, 650], ['blur(0px)', 'blur(8px)'])
+
   return (
     <section id="top" aria-labelledby="hero-title" className="relative isolate overflow-hidden px-5 pt-28 pb-20 sm:px-8 md:pt-36 md:pb-28">
       {/* Hintergrund */}
@@ -106,7 +114,7 @@ export function Hero() {
       <div className="pointer-events-none absolute top-40 right-[-10%] -z-10 h-[400px] w-[500px] rounded-full bg-violet/[0.10] blur-[120px]" />
 
       <div className="mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-[1.3fr_1fr] lg:gap-12">
-        <div>
+        <motion.div style={{ y: textY, opacity: fade, filter: blur }}>
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -117,18 +125,11 @@ export function Hero() {
               <span className="absolute inline-flex size-full animate-ping rounded-full bg-ok opacity-60 motion-reduce:animate-none" />
               <span className="relative inline-flex size-2 rounded-full bg-ok" />
             </span>
-            {profile.status}
+            <ScrambleText text={profile.status} delay={0.3} />
           </motion.div>
 
           <h1 id="hero-title" className="text-[2.75rem] leading-[1.02] font-semibold tracking-[-0.045em] text-balance sm:text-7xl lg:text-[4.25rem]">
-            <motion.span
-              className="block text-fg"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.08, ease }}
-            >
-              {hero.headlineA}
-            </motion.span>
+            <WordReveal text={hero.headlineA} className="block text-fg" delay={0.1} />
             <motion.span
               className="text-gradient mt-4 block text-[0.62em] leading-[1.15] tracking-[-0.03em]"
               initial={{ opacity: 0, y: 20 }}
@@ -162,15 +163,19 @@ export function Hero() {
               Kontakt aufnehmen
             </Button>
           </motion.div>
-        </div>
+        </motion.div>
 
+        <motion.div style={{ y: cardY }}>
         <motion.div
           initial={{ opacity: 0, y: 30, scale: 0.98 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 1, delay: 0.3, ease }}
           className="mx-auto w-full max-w-md lg:max-w-none"
         >
-          <ProfileCard />
+          <TiltCard className="rounded-3xl" max={7}>
+            <ProfileCard />
+          </TiltCard>
+        </motion.div>
         </motion.div>
       </div>
 

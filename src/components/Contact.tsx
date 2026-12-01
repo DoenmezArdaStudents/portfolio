@@ -2,6 +2,7 @@ import { ArrowUpRight, Check, Copy, Mail, Phone, Send } from 'lucide-react'
 import { useState, type FormEvent, type ReactNode } from 'react'
 import { contact, isPlaceholder } from '../content/profile'
 import { BrandLogo, Reveal, Section, T, linkOrNone, prettyUrl } from './ui'
+import { toast } from './CommandPalette'
 
 function ContactRow({
   icon,
@@ -57,6 +58,7 @@ function CopyButton({ text }: { text: string }) {
         try {
           await navigator.clipboard.writeText(text)
           setCopied(true)
+          toast('E-Mail-Adresse kopiert ✓')
           setTimeout(() => setCopied(false), 1800)
         } catch {
           /* Clipboard nicht verfügbar */

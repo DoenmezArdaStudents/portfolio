@@ -1,5 +1,6 @@
 import { AnimatePresence, motion } from 'motion/react'
-import { Menu, X } from 'lucide-react'
+import { Menu, Search, X } from 'lucide-react'
+import { openPalette } from './CommandPalette'
 import { useEffect, useState } from 'react'
 import { nav, profile } from '../content/profile'
 import { T } from './ui'
@@ -81,6 +82,16 @@ export function Header() {
           </ul>
         </nav>
 
+        <div className="flex items-center gap-2">
+        <button
+          type="button"
+          onClick={openPalette}
+          aria-label="Befehlspalette öffnen (Strg oder Cmd + K)"
+          className="group flex h-9 items-center gap-2 rounded-full border border-line bg-white/[0.03] pr-2 pl-3 text-sm text-muted transition-colors hover:border-accent/40 hover:text-fg"
+        >
+          <Search size={15} aria-hidden="true" />
+          <kbd className="hidden rounded border border-line px-1.5 font-mono text-[11px] text-subtle sm:inline">⌘K</kbd>
+        </button>
         <a
           href="#contact"
           className="hidden rounded-full border border-line bg-white/[0.04] px-4 py-2 text-sm font-medium transition-colors hover:border-accent/40 hover:bg-accent/10 xl:inline-flex"
@@ -98,6 +109,7 @@ export function Header() {
         >
           {open ? <X size={22} /> : <Menu size={22} />}
         </button>
+        </div>
       </div>
 
       <AnimatePresence>

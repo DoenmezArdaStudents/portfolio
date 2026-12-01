@@ -92,3 +92,15 @@
     mask-image: radial-gradient(ellipse at 50% 30%, black 20%, transparent 70%);
   }
 }
+
+@layer components {
+  /* Konturschrift für große Hintergrundzahlen */
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: 1px rgb(255 255 255 / 0.1);
+  }
+  .text-outline-strong {
+    color: transparent;
+    -webkit-text-stroke: 1px rgb(255 255 255 / 0.28);
+  }
+}

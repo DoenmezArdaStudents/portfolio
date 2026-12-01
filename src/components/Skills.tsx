@@ -2,6 +2,7 @@ import { Database } from 'lucide-react'
 import { practices, skillGroups, type Skill } from '../content/profile'
 import { logos } from './logos'
 import { Reveal, Section, SectionHeader, T } from './ui'
+import { TiltCard } from './fx'
 
 /** Eine Logo-Kachel. Der Name erscheint beim Hover/Fokus als Tooltip. */
 function SkillTile({ skill }: { skill: Skill }) {
@@ -48,6 +49,7 @@ export function Skills() {
       <div className="grid gap-5 lg:grid-cols-2">
         {skillGroups.map((group, i) => (
           <Reveal key={group.title} delay={(i % 2) * 0.08} className="h-full">
+            <TiltCard className="h-full rounded-[32px]" max={4}>
             <article className="frost h-full rounded-[32px] p-7 sm:p-9">
               <h3 className="mb-7 text-xs font-medium tracking-[0.22em] text-muted uppercase">{group.title}</h3>
               <ul className="flex flex-wrap gap-2 sm:gap-3" aria-label={group.title}>
@@ -56,6 +58,7 @@ export function Skills() {
                 ))}
               </ul>
             </article>
+            </TiltCard>
           </Reveal>
         ))}
 

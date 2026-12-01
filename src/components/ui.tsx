@@ -1,6 +1,7 @@
 import { motion } from 'motion/react'
 import type { ReactNode, SVGProps } from 'react'
 import { isPlaceholder } from '../content/profile'
+import { Magnetic, WordReveal } from './fx'
 
 /** Blendet Inhalte beim Scrollen sanft ein. */
 export function Reveal({
@@ -54,7 +55,7 @@ export function SectionHeader({
     <Reveal className={`mb-12 max-w-2xl md:mb-16 ${align === 'center' ? 'mx-auto text-center' : ''}`}>
       <p className="mb-4 text-sm font-medium text-accent">{label}</p>
       <h2 id={id} className="text-4xl font-semibold tracking-[-0.03em] text-balance text-fg sm:text-5xl">
-        {title}
+        {typeof title === 'string' ? <WordReveal text={title} /> : title}
       </h2>
       {intro && <p className="mt-5 text-lg leading-relaxed text-pretty text-muted">{intro}</p>}
     </Reveal>
@@ -79,13 +80,15 @@ export function Button({ href, children, variant = 'primary', className = '', ex
       ? 'bg-fg text-bg hover:bg-white hover:shadow-[0_0_0_4px_rgb(109_155_255/0.18),0_8px_30px_rgb(109_155_255/0.25)]'
       : 'glass text-fg hover:border-white/20 hover:bg-white/[0.06]'
   return (
-    <a
-      href={href}
-      className={`${base} ${styles} ${className}`}
-      {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-    >
-      {children}
-    </a>
+    <Magnetic strength={0.25} className="[&>a]:flex-1">
+      <a
+        href={href}
+        className={`${base} ${styles} ${className}`}
+        {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+      >
+        {children}
+      </a>
+    </Magnetic>
   )
 }
 

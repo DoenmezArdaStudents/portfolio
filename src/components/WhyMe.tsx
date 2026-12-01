@@ -1,6 +1,7 @@
 import { Cpu, GraduationCap, Puzzle, Zap, type LucideIcon } from 'lucide-react'
 import { whyMe } from '../content/profile'
 import { Reveal, Section, SectionHeader } from './ui'
+import { TiltCard } from './fx'
 
 const icons: LucideIcon[] = [Cpu, GraduationCap, Puzzle, Zap]
 
@@ -17,7 +18,8 @@ export function WhyMe() {
         {whyMe.map((item, i) => {
           const Icon = icons[i % icons.length]
           return (
-            <Reveal key={item.title} delay={i * 0.07}>
+            <Reveal key={item.title} delay={i * 0.07} className="h-full">
+              <TiltCard className="h-full rounded-2xl" max={6}>
               <article className="glass card-hover group relative h-full overflow-hidden rounded-2xl p-7 sm:p-8">
                 <div className="pointer-events-none absolute -bottom-24 -left-10 size-56 rounded-full bg-violet/0 blur-3xl transition-colors duration-500 group-hover:bg-violet/15" />
                 <div className="relative flex gap-5">
@@ -30,6 +32,7 @@ export function WhyMe() {
                   </div>
                 </div>
               </article>
+              </TiltCard>
             </Reveal>
           )
         })}

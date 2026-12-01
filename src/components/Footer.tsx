@@ -60,6 +60,10 @@ export function Footer() {
         </div>
 
         <div className="mt-14 flex flex-col justify-between gap-3 border-t border-line pt-6 text-xs text-subtle sm:flex-row">
+          <p className="hidden sm:block">
+            Tipp: <kbd className="rounded border border-line px-1.5 font-mono">Strg</kbd> / <kbd className="rounded border border-line px-1.5 font-mono">⌘</kbd> +{' '}
+            <kbd className="rounded border border-line px-1.5 font-mono">K</kbd> öffnet die Schnellnavigation
+          </p>
           <p>
             © {year} <T>{profile.name}</T>. Alle Rechte vorbehalten.
           </p>

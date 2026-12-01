@@ -217,7 +217,6 @@ export const nav = [
   { id: 'skills', label: 'Skills' },
   { id: 'projects', label: 'Projekte' },
   { id: 'collaboration', label: 'Zusammenarbeit' },
-  { id: 'education', label: 'Ausbildung' },
-  { id: 'experience', label: 'Erfahrung' },
+  { id: 'werdegang', label: 'Werdegang' },
   { id: 'contact', label: 'Kontakt' },
 ]

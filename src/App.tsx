@@ -6,8 +6,7 @@ import { Skills } from './components/Skills'
 import { Projects } from './components/Projects'
 import { Thesis } from './components/Thesis'
 import { WhyMe } from './components/WhyMe'
-import { Education } from './components/Education'
-import { Experience } from './components/Experience'
+import { Career } from './components/Career'
 import { Contact } from './components/Contact'
 import { Footer } from './components/Footer'
 import { Intro } from './components/Intro'
@@ -32,8 +31,7 @@ export default function App() {
         <Projects />
         <Thesis />
         <WhyMe />
-        <Education />
-        <Experience />
+        <Career />
         <Contact />
       </main>
       <Footer />

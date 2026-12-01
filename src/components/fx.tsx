@@ -169,14 +169,12 @@ export function ScrollProgress() {
   )
 }
 
-/* ── Cursor: Ring mit Verzögerung + Lichtschein auf der Seite ──── */
+/* ── Cursor: Ring direkt am Mauszeiger (ohne Verzögerung) + Lichtschein ── */
 export function Cursor() {
   const fine = useFinePointer()
   const reduce = useReducedMotion()
   const x = useMotionValue(-200)
   const y = useMotionValue(-200)
-  const rx = useSpring(x, { stiffness: 380, damping: 32, mass: 0.5 })
-  const ry = useSpring(y, { stiffness: 380, damping: 32, mass: 0.5 })
   const [mode, setMode] = useState<'idle' | 'link' | 'text'>('idle')
   const [down, setDown] = useState(false)
   const [visible, setVisible] = useState(false)
@@ -217,7 +215,7 @@ export function Cursor() {
       <motion.div
         aria-hidden="true"
         className="pointer-events-none fixed top-0 left-0 z-[100] rounded-full border border-accent/70 mix-blend-difference"
-        style={{ x: rx, y: ry, translateX: '-50%', translateY: '-50%' }}
+        style={{ x, y, translateX: '-50%', translateY: '-50%' }}
         animate={{
           width: size,
           height: mode === 'text' ? 26 : size,

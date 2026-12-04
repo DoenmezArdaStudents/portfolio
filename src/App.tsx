@@ -35,6 +35,8 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
+      {/* Filmkorn über allem – rein dekorativ, ohne Interaktion */}
+      <div aria-hidden="true" className="grain pointer-events-none fixed inset-0 z-[90]" />
       <CommandPalette />
       <Toaster />
       <HackerMode />

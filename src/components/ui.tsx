@@ -1,14 +1,15 @@
 import { motion } from 'motion/react'
 import type { ReactNode, SVGProps } from 'react'
 import { isPlaceholder } from '../content/profile'
-import { Magnetic, WordReveal } from './fx'
+import { ArrowRight, ArrowUpRight } from 'lucide-react'
+import { Magnetic, WordReveal, ease } from './fx'
 
 /** Blendet Inhalte beim Scrollen sanft ein. */
 export function Reveal({
   children,
   delay = 0,
   className,
-  y = 18,
+  y = 28,
 }: {
   children: ReactNode
   delay?: number
@@ -21,7 +22,7 @@ export function Reveal({
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
-      transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 1, delay, ease }}
     >
       {children}
     </motion.div>
@@ -38,52 +39,95 @@ export function T({ children, className = '' }: { children: string; className?: 
   )
 }
 
+/** Feine Linie, die sich beim Scrollen von links aufzieht. */
+export function Rule({ className = '', delay = 0 }: { className?: string; delay?: number }) {
+  return (
+    <motion.span
+      aria-hidden="true"
+      className={`block h-px origin-left bg-line ${className}`}
+      initial={{ scaleX: 0 }}
+      whileInView={{ scaleX: 1 }}
+      viewport={{ once: true, margin: '-40px' }}
+      transition={{ duration: 1.4, delay, ease }}
+    />
+  )
+}
+
+/** Kapitel-Markierung: (01) ── Label */
+export function Eyebrow({ index, label, className = '' }: { index?: string; label: string; className?: string }) {
+  return (
+    <div className={`flex items-center gap-4 ${className}`}>
+      {index && <span className="font-mono text-xs text-accent">({index})</span>}
+      <span className="eyebrow">{label}</span>
+      <Rule className="flex-1" delay={0.15} />
+    </div>
+  )
+}
+
 export function SectionHeader({
   label,
   title,
   intro,
   id,
+  index,
   align = 'left',
 }: {
   label: string
   title: ReactNode
   intro?: ReactNode
   id: string
+  index?: string
   align?: 'left' | 'center'
 }) {
+  // Strings bekommen automatisch die Wort-Animation, letztes Wort als Serifen-Akzent
   return (
-    <Reveal className={`mb-12 max-w-2xl md:mb-16 ${align === 'center' ? 'mx-auto text-center' : ''}`}>
-      <p className="mb-4 text-sm font-medium text-accent">{label}</p>
-      <h2 id={id} className="text-4xl font-semibold tracking-[-0.03em] text-balance text-fg sm:text-5xl">
-        {typeof title === 'string' ? <WordReveal text={title} /> : title}
-      </h2>
-      {intro && <p className="mt-5 text-lg leading-relaxed text-pretty text-muted">{intro}</p>}
-    </Reveal>
+    <div className={`mb-14 md:mb-20 ${align === 'center' ? 'mx-auto max-w-4xl text-center' : ''}`}>
+      <Reveal y={10}>
+        <Eyebrow index={index} label={label} className="mb-8 md:mb-10" />
+      </Reveal>
+      <div className={align === 'left' ? 'grid items-end gap-8 lg:grid-cols-[1.5fr_1fr] lg:gap-16' : ''}>
+        <h2 id={id} className="display-md text-balance text-fg">
+          {typeof title === 'string' ? <WordReveal text={title} accentLast /> : title}
+        </h2>
+        {intro && (
+          <Reveal delay={0.15}>
+            <p className={`text-base leading-relaxed text-pretty text-muted sm:text-lg ${align === 'center' ? 'mx-auto mt-6 max-w-2xl' : 'max-w-md'}`}>
+              {intro}
+            </p>
+          </Reveal>
+        )}
+      </div>
+    </div>
   )
 }
 
 export function Section({ id, children, className = '' }: { id: string; children: ReactNode; className?: string }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className={`relative px-5 py-24 sm:px-8 md:py-32 ${className}`}>
-      <div className="mx-auto max-w-6xl">{children}</div>
+    <section id={id} aria-labelledby={`${id}-title`} className={`relative overflow-x-clip px-[var(--pad-x)] py-28 md:py-40 ${className}`}>
+      <div className="mx-auto max-w-[88rem]">{children}</div>
     </section>
+  )
+}
+
+/** Pfeil, der beim Hover hinaus- und von links wieder hereinfliegt */
+export function SwapArrow({ size = 17, up = false }: { size?: number; up?: boolean }) {
+  const Icon = up ? ArrowUpRight : ArrowRight
+  return (
+    <span className="arrow-swap" aria-hidden="true">
+      <Icon size={size} />
+      <Icon size={size} />
+    </span>
   )
 }
 
 type BtnProps = { href: string; children: ReactNode; variant?: 'primary' | 'ghost'; className?: string; external?: boolean }
 
 export function Button({ href, children, variant = 'primary', className = '', external }: BtnProps) {
-  const base =
-    'group inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-[15px] font-medium transition-all duration-300'
-  const styles =
-    variant === 'primary'
-      ? 'bg-fg text-bg hover:bg-white hover:shadow-[0_0_0_4px_rgb(109_155_255/0.18),0_8px_30px_rgb(109_155_255/0.25)]'
-      : 'glass text-fg hover:border-white/20 hover:bg-white/[0.06]'
   return (
-    <Magnetic strength={0.25} className="[&>a]:flex-1">
+    <Magnetic strength={0.22} className="[&>a]:flex-1">
       <a
         href={href}
-        className={`${base} ${styles} ${className}`}
+        className={`btn group ${variant === 'primary' ? 'btn-primary' : 'btn-ghost'} ${className}`}
         {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
       >
         {children}
@@ -116,7 +160,7 @@ export const linkOrNone = (value?: string) => (value && !isPlaceholder(value) ? 
 type Brand = 'email' | 'linkedin' | 'github'
 
 const brandTile: Record<Brand, string> = {
-  email: 'bg-gradient-to-br from-[#6d9bff] to-[#9b6bff] shadow-[0_8px_24px_-8px_rgb(124_120_255/0.7)]',
+  email: 'bg-gradient-to-br from-[#e6ff8f] to-[#b9e82c] !text-bg shadow-[0_8px_24px_-8px_rgb(var(--accent-rgb)/0.55)]',
   linkedin: 'bg-gradient-to-br from-[#1a7fd8] to-[#0a66c2] shadow-[0_8px_24px_-8px_rgb(10_102_194/0.7)]',
   github: 'bg-gradient-to-br from-[#3a414a] to-[#16181d] ring-1 ring-white/15 shadow-[0_8px_24px_-8px_rgb(0_0_0/0.8)]',
 }

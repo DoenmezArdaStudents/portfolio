@@ -213,7 +213,7 @@ function drawPane(ctx: CanvasRenderingContext2D, p: Pane, W: number, H: number, 
   roundRect(ctx, x + 0.5, y + 0.5, w - 1, h - 1, 14)
   ctx.fillStyle = '#0e0e14'
   ctx.fill()
-  ctx.strokeStyle = active ? 'rgba(109,155,255,0.35)' : 'rgba(255,255,255,0.07)'
+  ctx.strokeStyle = active ? 'rgba(212,255,79,0.35)' : 'rgba(255,255,255,0.07)'
   ctx.lineWidth = 1
   ctx.stroke()
 
@@ -257,7 +257,7 @@ function drawPane(ctx: CanvasRenderingContext2D, p: Pane, W: number, H: number, 
 
     if (p.kind === 'editor') {
       if (active && i === cur) {
-        ctx.fillStyle = 'rgba(109,155,255,0.07)'
+        ctx.fillStyle = 'rgba(212,255,79,0.07)'
         ctx.fillRect(x + 1, ty - lh / 2, w - 2, lh)
       }
       ctx.textAlign = 'right'

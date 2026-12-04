@@ -1,7 +1,8 @@
 import { ArrowUpRight, Check, Copy, Mail, Phone, Send } from 'lucide-react'
 import { useState, type FormEvent, type ReactNode } from 'react'
 import { contact, isPlaceholder } from '../content/profile'
-import { BrandLogo, Reveal, Section, T, linkOrNone, prettyUrl } from './ui'
+import { BrandLogo, Eyebrow, Reveal, Section, SwapArrow, T, linkOrNone, prettyUrl } from './ui'
+import { Magnetic, WordReveal } from './fx'
 import { toast } from './CommandPalette'
 
 function ContactRow({
@@ -20,9 +21,9 @@ function ContactRow({
   const shown = value.startsWith('http') ? prettyUrl(value) : value
   const inner = (
     <>
-      <span className="transition-transform duration-300 group-hover:scale-105">{icon}</span>
+      <span className="transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-rotate-6 group-hover:scale-105">{icon}</span>
       <span className="min-w-0 flex-1">
-        <span className="block text-xs text-subtle">{label}</span>
+        <span className="eyebrow block !text-[10px]">{label}</span>
         <span className="block truncate font-medium">
           <T>{shown}</T>
         </span>
@@ -30,15 +31,17 @@ function ContactRow({
     </>
   )
   return (
-    <li className="glass card-hover group flex items-center gap-2 rounded-2xl p-2 pr-3">
+    <li className="group relative flex items-center gap-2 border-b border-line py-3 transition-colors duration-500 hover:border-white/30">
       {href ? (
         <a
           href={href}
-          className="flex min-w-0 flex-1 items-center gap-4 rounded-xl p-1.5"
+          className="flex min-w-0 flex-1 items-center gap-4 rounded-xl py-1.5"
           {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
         >
           {inner}
-          <ArrowUpRight size={17} className="text-subtle transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-fg" aria-hidden="true" />
+          <span className="grid size-10 shrink-0 place-items-center rounded-full border border-white/10 text-subtle transition-all duration-500 group-hover:border-fg group-hover:bg-fg group-hover:text-bg">
+            <ArrowUpRight size={16} className="transition-transform duration-500 group-hover:rotate-45" aria-hidden="true" />
+          </span>
         </a>
       ) : (
         <div className="flex min-w-0 flex-1 items-center gap-4 p-1">{inner}</div>
@@ -99,37 +102,34 @@ function ContactForm() {
   }
 
   const field =
-    'w-full rounded-xl border border-line bg-bg/60 px-4 py-3 text-base text-fg placeholder:text-subtle/80 transition-colors focus:border-accent/60 focus:bg-bg focus:outline-none'
+    'w-full rounded-2xl border border-white/10 bg-black/30 px-4 py-3.5 text-base text-fg placeholder:text-subtle/70 transition-[border-color,background-color,box-shadow] duration-300 hover:border-white/20 focus:border-accent/70 focus:bg-black/50 focus:shadow-[0_0_0_4px_rgb(var(--accent-rgb)/0.12)] focus:outline-none'
 
   return (
-    <form onSubmit={onSubmit} className="glass rounded-3xl p-6 sm:p-8" aria-labelledby="form-title">
-      <h3 id="form-title" className="mb-6 text-lg font-medium">
+    <form onSubmit={onSubmit} className="frost edge relative rounded-[28px] p-6 sm:p-9" aria-labelledby="form-title">
+      <h3 id="form-title" className="mb-8 text-2xl font-semibold tracking-[-0.035em]">
         Nachricht schreiben
       </h3>
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block">
-          <span className="mb-1.5 block text-sm text-muted">Name</span>
+          <span className="mb-2 block text-sm text-muted">Name</span>
           <input name="name" required autoComplete="name" className={field} placeholder="Max Mustermann" />
         </label>
         <label className="block">
-          <span className="mb-1.5 block text-sm text-muted">Unternehmen (optional)</span>
+          <span className="mb-2 block text-sm text-muted">Unternehmen (optional)</span>
           <input name="company" autoComplete="organization" className={field} placeholder="Firma GmbH" />
         </label>
       </div>
       <label className="mt-4 block">
-        <span className="mb-1.5 block text-sm text-muted">E-Mail</span>
+        <span className="mb-2 block text-sm text-muted">E-Mail</span>
         <input name="email" type="email" required autoComplete="email" className={field} placeholder="name@firma.at" />
       </label>
       <label className="mt-4 block">
-        <span className="mb-1.5 block text-sm text-muted">Ihre Nachricht oder Projektidee</span>
+        <span className="mb-2 block text-sm text-muted">Ihre Nachricht oder Projektidee</span>
         <textarea name="message" required rows={5} className={`${field} resize-y`} placeholder="Ich hätte eine Idee für ein Projekt …" />
       </label>
-      <button
-        type="submit"
-        className="group mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-fg px-6 font-medium text-bg transition-all hover:bg-white hover:shadow-[0_0_0_4px_rgb(109_155_255/0.18)] sm:w-auto"
-      >
+      <button type="submit" className="btn btn-primary group mt-8 w-full sm:w-auto">
         Nachricht senden
-        <Send size={16} className="transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+        <Send size={16} className="transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-0.5" aria-hidden="true" />
       </button>
       <p role="status" aria-live="polite" className="mt-4 min-h-5 text-sm text-muted">
         {note}
@@ -143,40 +143,40 @@ export function Contact() {
   const phone = contact.phone && !isPlaceholder(contact.phone) ? `tel:${contact.phone.replace(/\s/g, '')}` : undefined
 
   return (
-    <Section id="contact" className="overflow-hidden border-t border-line">
-      <div className="pointer-events-none absolute bottom-0 left-1/2 -z-10 h-[500px] w-[900px] -translate-x-1/2 rounded-full bg-accent/[0.08] blur-[120px]" />
-      <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
-        <div>
-          <Reveal>
-            <p className="mb-4 text-sm font-medium text-accent">Kontakt</p>
-            <h2 id="contact-title" className="text-4xl font-semibold tracking-[-0.035em] text-balance sm:text-5xl">
-              Lassen Sie uns gemeinsam etwas entwickeln.
-            </h2>
-            <p className="mt-6 max-w-lg text-lg leading-relaxed text-pretty text-muted">
-              Sie haben eine Frage, eine interessante Idee oder suchen Unterstützung bei einem IT-Projekt? Ich freue mich auf Ihre Nachricht.
-            </p>
-          </Reveal>
+    <Section id="contact" className="overflow-hidden">
+      <div aria-hidden="true" className="animate-aurora pointer-events-none absolute -bottom-1/4 left-1/2 -z-10 h-[700px] w-[1100px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(var(--accent-rgb)/0.09),transparent)]" />
 
-          <Reveal delay={0.1}>
-            <a
-              href={email ?? '#contact'}
-              className="group mt-8 inline-flex min-h-12 items-center gap-2 rounded-full bg-fg px-6 font-medium text-bg transition-all hover:bg-white hover:shadow-[0_0_0_4px_rgb(109_155_255/0.18),0_8px_30px_rgb(109_155_255/0.25)]"
-            >
-              <Mail size={17} aria-hidden="true" /> E-Mail schreiben
-            </a>
-          </Reveal>
+      <Reveal y={10}>
+        <Eyebrow index="07" label="Kontakt" className="mb-12 md:mb-16" />
+      </Reveal>
 
-          <Reveal delay={0.15}>
-            <ul className="mt-10 space-y-3">
-              <ContactRow icon={<BrandLogo brand="email" size={46} />} label="E-Mail" value={contact.email} href={email} action={<CopyButton text={contact.email} />} />
-              <ContactRow icon={<BrandLogo brand="linkedin" size={46} />} label="LinkedIn" value={contact.linkedin} href={linkOrNone(contact.linkedin)} />
-              <ContactRow icon={<BrandLogo brand="github" size={46} />} label="GitHub" value={contact.github} href={linkOrNone(contact.github)} />
-              {contact.phone && <ContactRow icon={<Phone size={20} className="m-3" />} label="Telefon (optional)" value={contact.phone} href={phone} />}
-            </ul>
-          </Reveal>
-        </div>
+      <h2 id="contact-title" className="display-xl max-w-[14ch] text-balance">
+        <WordReveal text="Lassen Sie uns gemeinsam etwas entwickeln." accentLast stagger={0.07} />
+      </h2>
 
+      <Reveal delay={0.2} className="mt-12 flex flex-col gap-8 md:mt-16 md:flex-row md:items-end md:justify-between">
+        <p className="max-w-lg text-lg leading-relaxed text-pretty text-muted">
+          Sie haben eine Frage, eine interessante Idee oder suchen Unterstützung bei einem IT-Projekt? Ich freue mich auf Ihre Nachricht.
+        </p>
+        <Magnetic strength={0.2}>
+          <a href={email ?? '#contact'} className="btn btn-primary group !min-h-16 !px-8 !text-base" data-cursor="Schreiben">
+            <Mail size={18} aria-hidden="true" /> E-Mail schreiben
+            <SwapArrow size={18} up />
+          </a>
+        </Magnetic>
+      </Reveal>
+
+      <div className="mt-20 grid gap-14 border-t border-line pt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-20">
         <Reveal delay={0.1}>
+          <ul>
+            <ContactRow icon={<BrandLogo brand="email" size={44} />} label="E-Mail" value={contact.email} href={email} action={<CopyButton text={contact.email} />} />
+            <ContactRow icon={<BrandLogo brand="linkedin" size={44} />} label="LinkedIn" value={contact.linkedin} href={linkOrNone(contact.linkedin)} />
+            <ContactRow icon={<BrandLogo brand="github" size={44} />} label="GitHub" value={contact.github} href={linkOrNone(contact.github)} />
+            {contact.phone && <ContactRow icon={<Phone size={20} className="m-3" />} label="Telefon (optional)" value={contact.phone} href={phone} />}
+          </ul>
+        </Reveal>
+
+        <Reveal delay={0.15}>
           <ContactForm />
         </Reveal>
       </div>

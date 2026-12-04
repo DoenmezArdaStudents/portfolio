@@ -1,5 +1,7 @@
 import { motion, useReducedMotion, useScroll, useSpring } from 'motion/react'
-import { useLayoutEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react'
+import { ease } from './fx'
+import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { trackSpotlight } from './fx'
 
 export type TimelineEntry = {
   key: string
@@ -10,17 +12,10 @@ export type TimelineEntry = {
   content: ReactNode
 }
 
-const ease = [0.22, 1, 0.36, 1] as const
 
 /** Abstand vom oberen Kartenrand bis zur Mitte des Punktes (top-7 = 28px + halbe Punktgröße 5.5px) */
 const DOT_CENTER = 33.5
 
-/** Setzt die Mausposition als CSS-Variablen für den Lichtschein auf der Karte. */
-const trackSpotlight = (e: PointerEvent<HTMLElement>) => {
-  const r = e.currentTarget.getBoundingClientRect()
-  e.currentTarget.style.setProperty('--mx', `${e.clientX - r.left}px`)
-  e.currentTarget.style.setProperty('--my', `${e.clientY - r.top}px`)
-}
 
 /**
  * Kompakte Zeitleiste ohne Scroll-Sperre: Alle Stationen sind sichtbar.
@@ -53,7 +48,7 @@ export function TimelineList({ items, delayOffset = 0 }: { items: TimelineEntry[
           <span aria-hidden="true" className="absolute left-[5px] w-px bg-white/10" style={{ top: DOT_CENTER, height: lineHeight }} />
           <motion.span
             aria-hidden="true"
-            className="absolute left-[5px] w-px origin-top bg-gradient-to-b from-ok/70 via-accent to-accent"
+            className="absolute left-[5px] w-px origin-top bg-gradient-to-b from-ok/80 via-accent to-accent"
             style={{ top: DOT_CENTER, height: lineHeight, scaleY: reduce ? 1 : fill }}
           />
         </>
@@ -73,7 +68,7 @@ export function TimelineList({ items, delayOffset = 0 }: { items: TimelineEntry[
           <span aria-hidden="true" className="absolute top-7 -left-8 grid size-[11px] place-items-center">
             <span
               className={`size-[11px] rounded-full ring-4 ring-bg ${
-                item.current ? 'glow-ok bg-ok' : 'bg-accent shadow-[0_0_10px_rgb(109_155_255/0.45)]'
+                item.current ? 'glow-ok bg-ok' : 'bg-accent shadow-[0_0_10px_rgb(var(--accent-rgb)/0.5)]'
               }`}
             />
           </span>

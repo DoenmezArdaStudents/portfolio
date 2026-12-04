@@ -100,7 +100,7 @@ export function CommandPalette() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -10, scale: 0.98 }}
             transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-            className="w-full max-w-xl overflow-hidden rounded-2xl border border-white/10 bg-raised/95 shadow-[0_40px_120px_-20px_rgb(0_0_0/0.8),0_0_0_1px_rgb(109_155_255/0.15)]"
+            className="w-full max-w-xl overflow-hidden rounded-2xl border border-white/10 bg-raised/95 shadow-[0_40px_120px_-20px_rgb(0_0_0/0.8),0_0_0_1px_rgb(var(--accent-rgb)/0.15)]"
           >
             <div className="flex items-center gap-3 border-b border-line px-4">
               <Search size={18} className="text-subtle" aria-hidden="true" />
@@ -221,7 +221,7 @@ export function HackerMode() {
     // Kleiner Gruß an alle, die in die Entwicklertools schauen
     console.log(
       '%c</> Hallo, Entwickler:in! 👋%c\nSchön, dass du reinschaust. Probier Strg/⌘ + K – oder den Konami-Code (↑ ↑ ↓ ↓ ← → ← → B A).',
-      'font: 600 16px Inter, sans-serif; color: #6d9bff',
+      'font: 600 16px Inter, sans-serif; color: #d4ff4f',
       'font: 13px Inter, sans-serif; color: #a1a1aa',
     )
     return () => {
@@ -261,7 +261,7 @@ export function HackerMode() {
       ctx.font = `${fs}px "JetBrains Mono Variable", monospace`
       drops.forEach((y, i) => {
         const ch = chars[Math.floor(Math.random() * chars.length)]
-        ctx.fillStyle = Math.random() > 0.96 ? '#ffffff' : i % 3 ? '#6d9bff' : '#9b8cff'
+        ctx.fillStyle = Math.random() > 0.96 ? '#ffffff' : i % 3 ? '#d4ff4f' : '#8b7cff'
         ctx.fillText(ch, i * fs, y * fs)
         drops[i] = y * fs > c.height && Math.random() > 0.97 ? 0 : y + 1
       })
@@ -292,7 +292,7 @@ export function HackerMode() {
               initial={{ scale: 0.8, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ delay: 0.4, type: 'spring' }}
-              className="rounded-2xl border border-accent/40 bg-bg/80 px-8 py-5 font-mono text-lg text-accent shadow-[0_0_60px_rgb(109_155_255/0.5)] backdrop-blur sm:text-2xl"
+              className="rounded-2xl border border-accent/40 bg-bg/80 px-8 py-5 font-mono text-lg text-accent shadow-[0_0_60px_rgb(var(--accent-rgb)/0.5)] backdrop-blur sm:text-2xl"
             >
               ACCESS GRANTED: Willkommen im System.
             </motion.p>
